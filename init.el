@@ -10,24 +10,22 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-    '("4c56af497ddf0e30f65a7232a8ee21b3d62a8c332c6b268c81e9ea99b11da0d3" "18cf5d20a45ea1dff2e2ffd6fbcd15082f9aa9705011a3929e77129a971d1cb3" "434f947950121d38d6246a4712014447a367a8e1b3a8c818c0b70e9a464147e7" "e70e87ad139f94d3ec5fdf782c978450fc2cb714d696e520b176ff797b97b8d2" "a27c00821ccfd5a78b01e4f35dc056706dd9ede09a8b90c6955ae6a390eb1c1e" "c74e83f8aa4c78a121b52146eadb792c9facc5b1f02c917e3dbb454fca931223" "3c83b3676d796422704082049fc38b6966bcad960f896669dfc21a7a37a748fa" default))
+    '("2b0fcc7cc9be4c09ec5c75405260a85e41691abb1ee28d29fcd5521e4fca575b"
+       "4c56af497ddf0e30f65a7232a8ee21b3d62a8c332c6b268c81e9ea99b11da0d3"
+       "18cf5d20a45ea1dff2e2ffd6fbcd15082f9aa9705011a3929e77129a971d1cb3"
+       "434f947950121d38d6246a4712014447a367a8e1b3a8c818c0b70e9a464147e7"
+       "e70e87ad139f94d3ec5fdf782c978450fc2cb714d696e520b176ff797b97b8d2"
+       "a27c00821ccfd5a78b01e4f35dc056706dd9ede09a8b90c6955ae6a390eb1c1e"
+       "c74e83f8aa4c78a121b52146eadb792c9facc5b1f02c917e3dbb454fca931223"
+       "3c83b3676d796422704082049fc38b6966bcad960f896669dfc21a7a37a748fa" default))
  '(safe-local-variable-values
-    '((lsp-enabled-clients ruby-lsp-ls)
-       (lsp-rust-analyzer-checkonsave-features .
-         ["ssr"])
-       (lsp-rust-analyzer-rustfmt-extra-args .
-         [])
-       (lsp-rust-analyzer-rustfmt-override-command .
-         ["leptosfmt"
-           (\, "--stdin")
-           (\, "--rustfmt")])
-       (lsp-rust-features .
-         ["ssr"])
-       (lsp-enabled-clients ruby-ls)
-       (lsp-enabled-clients solargraph-ls)
-       (lsp-enabled-clients solargraph)
-       (lsp-enabled-clients deno-ls tailwindcss)
-       (lsp-enabled-clients deno-ls))))
+    '((lsp-enabled-clients ruby-lsp) (lsp-enabled-clients ruby-lsp-ls)
+       (lsp-rust-analyzer-checkonsave-features . ["ssr"])
+       (lsp-rust-analyzer-rustfmt-extra-args . [])
+       (lsp-rust-analyzer-rustfmt-override-command . ["leptosfmt" (\, "--stdin") (\, "--rustfmt")])
+       (lsp-rust-features . ["ssr"]) (lsp-enabled-clients ruby-ls)
+       (lsp-enabled-clients solargraph-ls) (lsp-enabled-clients solargraph)
+       (lsp-enabled-clients deno-ls tailwindcss) (lsp-enabled-clients deno-ls))))
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -146,11 +144,6 @@
 ;;   (require 'zenburn-theme)
 ;;   (load-theme 'zenburn))
 
-(use-package randomize-region
-  :load-path "vendor/randomize-region"
-  :init
-  (require 'randomize-region))
-
 (use-package diminish :straight t)
 
 (use-package undo-tree
@@ -254,11 +247,6 @@
     :config
     (evil-snipe-mode 1)
     (evil-snipe-override-mode 1))
-
-  (use-package evil-search-highlight-persist
-    :straight t
-    :config
-    (global-evil-search-highlight-persist))
 
   (use-package evil-commentary
     :straight t
@@ -395,7 +383,7 @@
   :diminish projectile-mode
   :hook (projectile-mode . update-exec-path-projectile)
   :hook (projectile-after-switch-project . update-exec-path-projectile)
-  :commands ( projectile-global-mode projectile-invalidate-cache
+  :commands ( projectile-invalidate-cache
               projectile-find-other-file
               projectile-find-implementation-or-test
               projectile-find-implementation-or-test-other-window
@@ -413,7 +401,7 @@
   (with-eval-after-load 'ivy (define-key ivy-minibuffer-map (kbd "C-l") 'projectile-invalidate-cache))
 
   :config
-  (projectile-global-mode +1)
+  (projectile-mode +1)
   (add-to-list 'projectile-project-root-files ".projectile")
   (add-to-list 'projectile-project-root-files ".git")
   (add-to-list 'projectile-project-root-files "glide.yaml")
